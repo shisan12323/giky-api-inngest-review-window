@@ -9,4 +9,4 @@ Use Node.js 22 or later and run:
     npm ci
     npm test
 
-The official InngestTestEngine uses synthetic events and a mocked wait outcome. The test verifies the actual SDK wait arguments and five result cases in isolation. It does not run the Inngest server or verify managed delivery. Read the [Giky API docs](https://gikyapi.com/docs/) for actual existing task states and authorization.
+The official InngestTestEngine verifies the real wait step and its arguments with a synthetic event. A separate fixture exercises the same function handler with five synthetic wait outcomes. It does not run the Inngest server or verify managed delivery. Read the [Giky API docs](https://gikyapi.com/docs/) for actual existing task states and authorization.
