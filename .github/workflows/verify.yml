@@ -1,0 +1,19 @@
+name: Verify Inngest media review wiring
+on: [push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - name: Verify native Inngest test engine in a network namespace
+        run: sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env "PATH=$PATH" npm test
